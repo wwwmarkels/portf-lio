@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria Eduarda Oliveira Costa | Performance Marketing & Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f3ee;
+    --accent: #3b82f6; /* Novo tom de azul principal */
+    --accent2: #60a5fa; /* Azul mais claro para hover */
+    --gray: #888880;
+    --gray-mid: #444440;
+    --gray-light: #1a1a18;
+    --gray-border: #2a2a26;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    border-bottom: 1px solid var(--gray-border);
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.03em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    color: var(--gray);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--black) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent2) !important; color: var(--black) !important; }
+
+  /* SECTIONS */
+  section { padding: 7rem 4rem; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 4rem;
+    padding-top: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--gray-light);
+    border: 1px solid var(--gray-border);
+    border-radius: 2px;
+    padding: 0.35rem 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.55rem; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 5.5vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title .accent { color: var(--accent); }
+  .hero-title .line2 { display: block; color: var(--gray); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--gray);
+    max-width: 500px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-desc strong { color: var(--white); font-weight: 500; }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white); /* Mudado para branco para contraste com azul */
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.85rem 2rem;
+    border: none; border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--gray-border);
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* Hero visual side */
+  .hero-visual {
+    display: flex; flex-direction: column; gap: 1rem;
+    padding-left: 4rem;
+    animation: fadeUp 0.8s 0.3s both;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:none;} }
+
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .stat-card {
+    background: var(--gray-light);
+    border: 1px solid var(--gray-border);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+  }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.03em;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--gray);
+    font-family: var(--font-mono);
+    letter-spacing: 0.03em;
+  }
+  .platform-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    background: var(--gray-light);
+    border: 1px solid var(--gray-border);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+  }
+  .platform-tag {
+    background: var(--gray-border);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    border: 1px solid #333;
+  }
+  .platform-tag.active { background: var(--accent); color: var(--white); border-color: var(--accent); font-weight: 500; }
+
+  /* MARQUEE */
+  .marquee-wrapper {
+    overflow: hidden;
+    border-top: 1px solid var(--gray-border);
+    border-bottom: 1px solid var(--gray-border);
+    padding: 1rem 0;
+    background: var(--gray-light);
+  }
+  .marquee-track {
+    display: flex; gap: 4rem;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-item {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--gray);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .marquee-item::after { content: '×'; color: var(--accent); }
+
+  /* ABOUT / DIFERENCIAL */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--accent); }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .section-title .accent { color: var(--accent); }
+
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .about-text { color: var(--gray); font-size: 1.05rem; line-height: 1.9; }
+  .about-text p + p { margin-top: 1rem; }
+  .about-text strong { color: var(--white); font-weight: 500; }
+
+  .about-skills {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .skill-row {
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--gray-border);
+    padding-bottom: 0.75rem;
+  }
+  .skill-name {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--white);
+  }
+  .skill-bar {
+    flex: 1; height: 3px;
+    background: var(--gray-border);
+    margin: 0 1.5rem;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    animation: fillBar 1.5s ease both;
+  }
+  @keyframes fillBar { from{width:0;} }
+  .skill-pct {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    min-width: 3ch;
+    text-align: right;
+  }
+
+  /* LANGUAGES */
+  .lang-grid {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .lang-chip {
+    background: var(--gray-light);
+    border: 1px solid var(--gray-border);
+    border-radius: 2px;
+    padding: 0.4rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .lang-chip .lvl { color: var(--accent); }
+
+  /* SERVICES */
+  #services { background: var(--gray-light); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--gray-border);
+    border: 1px solid var(--gray-border);
+    margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--gray-light);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: #1e1e1c; }
+  .service-number {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+  }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--accent);
+    color: var(--white);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.8;
+  }
+  .service-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 1.25rem;
+  }
+  .stag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: rgba(59,130,246,0.1);
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    border: 1px solid rgba(59,130,246,0.2);
+  }
+
+  /* EXPERIENCE */
+  .exp-list { margin-top: 3rem; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--gray-border);
+    position: relative;
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--gray-border); }
+  .exp-meta { }
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--gray);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+  }
+  .exp-co {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .exp-role {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .exp-desc {
+    color: var(--gray);
+    font-size: 0.95rem;
+    line-height: 1.85;
+  }
+  .exp-desc ul { list-style: none; }
+  .exp-desc ul li {
+    padding: 0.25rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-desc ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.85rem; }
+
+  /* PORTFOLIO */
+  #portfolio { background: var(--gray-light); }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--gray-border);
+    border: 1px solid var(--gray-border);
+    margin-top: 3rem;
+  }
+  .portfolio-card {
+    background: var(--gray-light);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .portfolio-card:hover { background: #1e1e1c; }
+  .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-preview {
+    height: 200px;
+    background: var(--black);
+    border-bottom: 1px solid var(--gray-border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.05em;
+    position: relative;
+    overflow: hidden;
+  }
+  .preview-gastronomia { background: linear-gradient(135deg, #0a0a0a 60%, #0a1128); }
+  .preview-anna { background: linear-gradient(135deg, #0a0a0a 60%, #120a0e); }
+  .preview-sa { background: linear-gradient(135deg, #0a0a0a 60%, #08100a); }
+  .preview-grid-bg {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .preview-label {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 1rem;
+  }
+  .preview-label .sub {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--gray);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    margin-top: 0.25rem;
+  }
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: rgba(59,130,246,0.12);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .portfolio-overlay a {
+    background: var(--accent);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 2px;
+    text-decoration: none;
+  }
+  .portfolio-body { padding: 1.5rem 1.75rem 2rem; flex: 1; }
+  .portfolio-type {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .portfolio-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .portfolio-desc {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+  .portfolio-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pill {
+    background: var(--gray-border);
+    color: var(--gray);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+  }
+
+  /* TOOLS */
+  #tools { }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--gray-border);
+    border: 1px solid var(--gray-border);
+    margin-top: 3rem;
+  }
+  .tool-cat { background: var(--gray-light); padding: 1.75rem; }
+  .tool-cat-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .tool-cat-title .icon { font-size: 1rem; }
+  .tool-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  .tool-item {
+    font-size: 0.88rem;
+    color: var(--gray);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .tool-item::before { content: '—'; color: var(--gray-border); }
+  .tool-item:hover::before { color: var(--accent); }
+
+  /* CONTACT */
+  #contact { background: var(--gray-light); }
+  .contact-wrapper {
+    max-width: 700px; /* Ajustado para centralizar e manter o layout sem o formulário */
+    margin-top: 3rem;
+  }
+  .contact-info { }
+  .contact-desc {
+    color: var(--gray);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    margin-bottom: 2.5rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none;
+    color: var(--white);
+    font-size: 0.95rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--gray-border);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-link-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--gray); display: block; }
+  .contact-link-value { font-weight: 500; font-size: 0.95rem; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--gray-border);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--black);
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: -0.03em;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--gray);
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s, transform 0.7s; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gray-border); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 8rem 1.5rem 4rem; }
+    .hero-visual { padding-left: 0; padding-top: 3rem; }
+    section { padding: 4rem 1.5rem; }
+    #about, .contact-wrapper { gap: 2.5rem; }
+    .services-grid, .portfolio-grid, .tools-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Maria<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre</a></li>
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#experience">Experiência</a></li>
+    <li><a href="#contact" class="nav-cta">Contato</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content" style="animation: fadeUp 0.8s both;">
+    <div class="hero-badge">Disponível para novos projetos</div>
+    <h1 class="hero-title">
+      Performance<br>
+      <span class="accent">Marketing</span>
+      <span class="line2">& Growth.</span>
+    </h1>
+    <p class="hero-desc">
+      Estratégia de tráfego pago, infraestrutura digital e <strong>funis de alta conversão</strong>. 
+      Dados que geram receita. Campanhas que escalam. <strong>ROI que impressiona.</strong>
+    </p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary">Ver Portfólio →</a>
+      <a href="#contact" class="btn-outline">Falar Comigo</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Clientes Gerenciados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">27</div>
+        <div class="stat-label">Empresas Simultâneas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Plataformas de Ads</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">C2</div>
+        <div class="stat-label">English / French / Russian</div>
+      </div>
+    </div>
+    <div class="platform-tags">
+      <span class="platform-tag active">Meta Ads</span>
+      <span class="platform-tag active">Google Ads</span>
+      <span class="platform-tag active">YouTube Ads</span>
+      <span class="platform-tag active">LinkedIn Ads</span>
+      <span class="platform-tag active">TikTok Ads</span>
+      <span class="platform-tag">GTM</span>
+      <span class="platform-tag">Conversion API</span>
+      <span class="platform-tag">WordPress</span>
+      <span class="platform-tag">CRM Automation</span>
+      <span class="platform-tag">RD Station</span>
+      <span class="platform-tag">UGC</span>
+      <span class="platform-tag">Gray Market</span>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrapper">
+  <div class="marquee-track">
+    <span class="marquee-item">Meta Ads</span>
+    <span class="marquee-item">Google Ads</span>
+    <span class="marquee-item">ROI Optimization</span>
+    <span class="marquee-item">Landing Pages</span>
+    <span class="marquee-item">CPA Reduction</span>
+    <span class="marquee-item">Full Funnel Strategy</span>
+    <span class="marquee-item">YouTube Ads</span>
+    <span class="marquee-item">TikTok Ads</span>
+    <span class="marquee-item">LinkedIn Ads</span>
+    <span class="marquee-item">GTM & Pixels</span>
+    <span class="marquee-item">LTV/CAC Optimization</span>
+    <span class="marquee-item">CRM Automation</span>
+    <span class="marquee-item">Meta Ads</span>
+    <span class="marquee-item">Google Ads</span>
+    <span class="marquee-item">ROI Optimization</span>
+    <span class="marquee-item">Landing Pages</span>
+    <span class="marquee-item">CPA Reduction</span>
+    <span class="marquee-item">Full Funnel Strategy</span>
+    <span class="marquee-item">YouTube Ads</span>
+    <span class="marquee-item">TikTok Ads</span>
+    <span class="marquee-item">LinkedIn Ads</span>
+    <span class="marquee-item">GTM & Pixels</span>
+    <span class="marquee-item">LTV/CAC Optimization</span>
+    <span class="marquee-item">CRM Automation</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="fade-in">
+    <div class="section-label">Sobre Mim</div>
+    <h2 class="section-title">Híbrida entre<br><span class="accent">estratégia</span> e tecnologia.</h2>
+    <div class="about-text">
+      <p>Sou especialista em <strong>Performance Marketing & Growth</strong>, com atuação estratégica e técnica em tráfego pago, infraestrutura digital e automação de marketing. Meu diferencial é ser <strong>híbrida</strong>: conecto a estratégia de mídia com a execução técnica.</p>
+      <p>Gerencio campanhas completas — do pixel ao criativo, do funil ao CRM — sempre focando em <strong>CAC reduzido, ROAS elevado e escalabilidade real</strong>. Trabalho com nichos sensíveis, mercados globais e estratégias de UGC de alto desempenho.</p>
+      <p>Formada pela <strong>University of Cambridge</strong> (Creative Writing & Strategic Communication, bolsa integral) e pela EBAC. Comunico fluentemente em 6 idiomas.</p>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-chip">🇧🇷 Português <span class="lvl">Nativo</span></div>
+      <div class="lang-chip">🇬🇧 English <span class="lvl">C2</span></div>
+      <div class="lang-chip">🇫🇷 Français <span class="lvl">C2</span></div>
+      <div class="lang-chip">🇷🇺 Русский <span class="lvl">C2</span></div>
+      <div class="lang-chip">🇮🇹 Italiano <span class="lvl">C2</span></div>
+      <div class="lang-chip">🇪🇸 Español <span class="lvl">B2</span></div>
+    </div>
+  </div>
+
+  <div class="about-skills fade-in">
+    <div class="section-label">Proficiência Técnica</div>
+    <div class="skill-row">
+      <span class="skill-name">Media Buying / Paid Ads</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:97%"></div></div>
+      <span class="skill-pct">97%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Landing Page & CRO</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+      <span class="skill-pct">92%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Tracking (GTM / APIs / Pixels)</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      <span class="skill-pct">90%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">WordPress / HTML / CSS</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      <span class="skill-pct">88%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">CRM Automation / RD Station</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      <span class="skill-pct">85%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Full Funnel Strategy</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      <span class="skill-pct">95%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">UGC & Gray Market</span>
+      <div class="skill-bar"><div class="skill-fill" style="width:83%"></div></div>
+      <span class="skill-pct">83%</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="fade-in">
+    <div class="section-label">O Que Faço</div>
+    <h2 class="section-title">Serviços que<br><span class="accent">geram resultado.</span></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-number">01 —</div>
+      <div class="service-icon">📊</div>
+      <h3 class="service-title">Gestão de Tráfego Pago</h3>
+      <p class="service-desc">Campanhas completas em Meta Ads, Google Ads, YouTube, LinkedIn e TikTok. Estratégia de full-funnel, segmentação avançada, testes criativos e otimização contínua de CPA/ROAS.</p>
+      <div class="service-tags">
+        <span class="stag">Meta Ads</span>
+        <span class="stag">Google Ads</span>
+        <span class="stag">TikTok</span>
+        <span class="stag">YouTube</span>
+        <span class="stag">LinkedIn</span>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-number">02 —</div>
+      <div class="service-icon">🖥️</div>
+      <h3 class="service-title">Landing Pages de Alta Conversão</h3>
+      <p class="service-desc">Criação de LPs estratégicas com WordPress, HTML5 e CSS3. Design orientado a conversão, copywriting persuasivo, integração com CRM e rastreamento avançado.</p>
+      <div class="service-tags">
+        <span class="stag">WordPress</span>
+        <span class="stag">HTML/CSS</span>
+        <span class="stag">CRO</span>
+        <span class="stag">A/B Test</span>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-number">03 —</div>
+      <div class="service-icon">🔗</div>
+      <h3 class="service-title">Tracking & Infraestrutura</h3>
+      <p class="service-desc">Configuração de GTM, Pixels, Conversion APIs e eventos de conversão. Infraestrutura de dados confiável para tomar decisões com base em números reais.</p>
+      <div class="service-tags">
+        <span class="stag">GTM</span>
+        <span class="stag">CAPI</span>
+        <span class="stag">Pixels</span>
+        <span class="stag">Analytics</span>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-number">04 —</div>
+      <div class="service-icon">🤖</div>
+      <h3 class="service-title">Automação de Marketing & CRM</h3>
+      <p class="service-desc">Fluxos de nutrição de leads, automação no RD Station, integração com Calendly e CRMs. Redução de trabalho manual e aumento de conversão no fundo de funil.</p>
+      <div class="service-tags">
+        <span class="stag">RD Station</span>
+        <span class="stag">Calendly</span>
+        <span class="stag">Workflows</span>
+        <span class="stag">CRM</span>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-number">05 —</div>
+      <div class="service-icon">🎯</div>
+      <h3 class="service-title">Estratégia UGC & Gray Market</h3>
+      <p class="service-desc">Planejamento e execução de estratégias UGC para escalar criativos com autenticidade. Experiência em nichos sensíveis e mercados cinza com compliance e performance.</p>
+      <div class="service-tags">
+        <span class="stag">UGC</span>
+        <span class="stag">Criativos</span>
+        <span class="stag">Gray Market</span>
+        <span class="stag">Escala</span>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-number">06 —</div>
+      <div class="service-icon">📈</div>
+      <h3 class="service-title">Growth & Consultoria de Funil</h3>
+      <p class="service-desc">Diagnóstico de funil, análise de LTV/CAC, auditoria de campanhas e roadmap de crescimento. Visão 360° do ecossistema de aquisição para resultados sustentáveis.</p>
+      <div class="service-tags">
+        <span class="stag">LTV/CAC</span>
+        <span class="stag">Diagnóstico</span>
+        <span class="stag">Roadmap</span>
+        <span class="stag">Auditoria</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="fade-in">
+    <div class="section-label">Landing Pages</div>
+    <h2 class="section-title">Projetos que<br><span class="accent">converteram.</span></h2>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-card fade-in">
+      <div class="portfolio-preview preview-gastronomia">
+        <div class="preview-grid-bg"></div>
+        <div class="preview-label">
+          GASTRÔ
+          <span class="sub">outcastcreative.com.br</span>
+        </div>
+        <div class="portfolio-overlay">
+          <a href="https://outcastcreative.com.br/gastronomia/" target="_blank">Visitar LP →</a>
+        </div>
+      </div>
+      <div class="portfolio-body">
+        <div class="portfolio-type">Gastronomia · Geração de Leads</div>
+        <h3 class="portfolio-title">LP Gastronômica — Outcast Creative</h3>
+        <p class="portfolio-desc">Landing page de alta conversão para o nicho gastronômico, desenvolvida com foco em tráfego pago, copywriting persuasivo e CRO. Integração completa com rastreamento e funil de aquisição.</p>
+        <div class="portfolio-pills">
+          <span class="pill">WordPress</span>
+          <span class="pill">Meta Ads</span>
+          <span class="pill">GTM</span>
+          <span class="pill">CRO</span>
+          <span class="pill">Pixel</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card fade-in">
+      <div class="portfolio-preview preview-anna">
+        <div class="preview-grid-bg"></div>
+        <div class="preview-label">
+          ANNA
+          <span class="sub">annahairdepilações.com</span>
+        </div>
+        <div class="portfolio-overlay">
+          <a href="https://annahairdepilações.com" target="_blank">Visitar LP →</a>
+        </div>
+      </div>
+      <div class="portfolio-body">
+        <div class="portfolio-type">Beleza & Estética · Conversão Local</div>
+        <h3 class="portfolio-title">Anna Hair Depilações</h3>
+        <p class="portfolio-desc">Presença digital completa para estúdio de depilação, com LP orientada à captação de agendamentos locais. Design estratégico, copy persuasivo e rastreamento de conversões.</p>
+        <div class="portfolio-pills">
+          <span class="pill">WordPress</span>
+          <span class="pill">Calendly</span>
+          <span class="pill">Google Ads</span>
+          <span class="pill">Local SEO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-card fade-in">
+      <div class="portfolio-preview preview-sa">
+        <div class="preview-grid-bg"></div>
+        <div class="preview-label">
+          SA ENG
+          <span class="sub">saengenhariaeservicos.com.br</span>
+        </div>
+        <div class="portfolio-overlay">
+          <a href="https://saengenhariaeservicos.com.br" target="_blank">Visitar LP →</a>
+        </div>
+      </div>
+      <div class="portfolio-body">
+        <div class="portfolio-type">Engenharia & B2B · Lead Generation</div>
+        <h3 class="portfolio-title">SA Engenharia e Serviços</h3>
+        <p class="portfolio-desc">Site institucional e LP de captação para empresa de engenharia. Posicionamento B2B, funil de qualificação de leads e infraestrutura de tracking para campanhas no Google e LinkedIn Ads.</p>
+        <div class="portfolio-pills">
+          <span class="pill">HTML/CSS</span>
+          <span class="pill">LinkedIn Ads</span>
+          <span class="pill">Google Ads</span>
+          <span class="pill">B2B Funnel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="fade-in">
+    <div class="section-label">Experiência</div>
+    <h2 class="section-title">Trajetória de<br><span class="accent">resultados.</span></h2>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Jan 2026 – Presente</div>
+        <div class="exp-co">Grupo SA · 10 Empresas</div>
+      </div>
+      <div>
+        <div class="exp-role">Paid Traffic & Digital Infrastructure Manager</div>
+        <div class="exp-desc">
+          <ul>
+            <li>Estratégias de performance em Meta, Google, YouTube, LinkedIn e TikTok Ads para grupo com 10 empresas</li>
+            <li>Gestão de campanhas full-funnel focadas em geração de leads, qualidade de conversão e escalabilidade</li>
+            <li>Supervisão de arquitetura web, hospedagem e infraestrutura digital conectando Marketing e TI</li>
+            <li>Implementação de tracking avançado: pixels, eventos, APIs e configurações de GTM</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Jan 2026 – Presente</div>
+        <div class="exp-co">Outcast Creative · Freelance</div>
+      </div>
+      <div>
+        <div class="exp-role">Paid Traffic Manager & Web Designer</div>
+        <div class="exp-desc">
+          <ul>
+            <li>Projetos performance-driven com foco em geração de leads qualificados e aquisição digital</li>
+            <li>LPs otimizadas para tráfego pago com design estratégico, copy e CRO</li>
+            <li>Estratégias UGC para aumentar engajamento e escalar resultados de campanha</li>
+            <li>Clientes em nichos sensíveis e segmentos Gray Market</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Out – Dez 2025</div>
+        <div class="exp-co">Maxy Web</div>
+      </div>
+      <div>
+        <div class="exp-role">Paid Traffic & Growth Manager</div>
+        <div class="exp-desc">
+          <ul>
+            <li>Gestão de campanhas de mídia paga para 27 clientes em múltiplos setores</li>
+            <li>Estratégias full-funnel de awareness, consideração, conversão e remarketing</li>
+            <li>Otimização de CPA, ROI, ROAS, CTR, CPM, CPC e taxas de conversão</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Nov 2024 – Ago 2025</div>
+        <div class="exp-co">Rede Alvorada Supermercados</div>
+      </div>
+      <div>
+        <div class="exp-role">Marketing & Automation Analyst</div>
+        <div class="exp-desc">
+          <ul>
+            <li>Automação de CRM e fluxos de nutrição de leads com RD Station</li>
+            <li>Otimização de páginas WordPress para UX, performance e conversão</li>
+            <li>Estruturação de fluxos de comunicação e segmentação de audiência</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="fade-in">
+    <div class="section-label">Stack Completa</div>
+    <h2 class="section-title">Ferramentas e<br><span class="accent">plataformas.</span></h2>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-cat fade-in">
+      <div class="tool-cat-title"><span class="icon">📡</span> Paid Media</div>
+      <div class="tool-list">
+        <span class="tool-item">Meta Ads Manager</span>
+        <span class="tool-item">Google Ads</span>
+        <span class="tool-item">YouTube Ads</span>
+        <span class="tool-item">TikTok Ads</span>
+        <span class="tool-item">LinkedIn Ads</span>
+        <span class="tool-item">Gray Market Ads</span>
+      </div>
+    </div>
+    <div class="tool-cat fade-in">
+      <div class="tool-cat-title"><span class="icon">🖥️</span> Web & Dev</div>
+      <div class="tool-list">
+        <span class="tool-item">WordPress</span>
+        <span class="tool-item">HTML5 / CSS3</span>
+        <span class="tool-item">GitHub</span>
+        <span class="tool-item">Elementor</span>
+        <span class="tool-item">Divi / Kadence</span>
+        <span class="tool-item">WooCommerce</span>
+      </div>
+    </div>
+    <div class="tool-cat fade-in">
+      <div class="tool-cat-title"><span class="icon">📊</span> Tracking & Data</div>
+      <div class="tool-list">
+        <span class="tool-item">Google Tag Manager</span>
+        <span class="tool-item">Meta Pixel / CAPI</span>
+        <span class="tool-item">Google Analytics 4</span>
+        <span class="tool-item">Hotjar</span>
+        <span class="tool-item">Looker Studio</span>
+        <span class="tool-item">Search Console</span>
+      </div>
+    </div>
+    <div class="tool-cat fade-in">
+      <div class="tool-cat-title"><span class="icon">🔄</span> Automação & CRM</div>
+      <div class="tool-list">
+        <span class="tool-item">RD Station</span>
+        <span class="tool-item">Calendly</span>
+        <span class="tool-item">Zapier / Make</span>
+        <span class="tool-item">ActiveCampaign</span>
+        <span class="tool-item">HubSpot</span>
+        <span class="tool-item">Webhooks / APIs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="fade-in">
+    <div class="section-label">Contato</div>
+    <h2 class="section-title">Pronta para<br><span class="accent">decolar seu negócio.</span></h2>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-info fade-in">
+      <p class="contact-desc">
+        Se você está procurando uma profissional que entende tanto de <strong>estratégia</strong> quanto de <strong>técnica</strong>, que faz campanha, landing page, tracking e automação — vamos conversar. Atendo clientes no Brasil e no exterior.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:maria54354321@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          <div>
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">maria54354321@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://wa.me/5515988420336" target="_blank" class="contact-link">
+          <div class="contact-link-icon">📱</div>
+          <div>
+            <span class="contact-link-label">WhatsApp</span>
+            <span class="contact-link-value">+55 (15) 98842-0336</span>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/maria-e-b74769244" target="_blank" class="contact-link">
+          <div class="contact-link-icon">💼</div>
+          <div>
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">linkedin.com/in/maria-e-b74769244</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Maria Eduarda<span>.</span></div>
+  <div class="footer-copy">© 2026 · Performance Marketing & Growth · São Paulo, BR</div>
+  <div class="footer-links">
+    <a href="https://linkedin.com/in/maria-e-b74769244" target="_blank">LinkedIn</a>
+    <a href="mailto:maria54354321@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
